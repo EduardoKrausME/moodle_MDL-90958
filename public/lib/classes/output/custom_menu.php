@@ -112,6 +112,7 @@ class custom_menu extends custom_menu_item {
             $itemurl = null;
             $itemtitle = null;
             $itemvisible = true;
+            $itemtarget = null;
             $settings = explode('|', $line);
             foreach ($settings as $i => $setting) {
                 $setting = trim($setting);
@@ -121,6 +122,12 @@ class custom_menu extends custom_menu_item {
                             $itemtext = ltrim($setting, '-');
                             break;
                         case 1: // URL.
+                            // Support the documented legacy target syntax without treating it as raw HTML.
+                            if (preg_match('/^(.+?)"\s*target\s*=\s*"(_(?:blank|self|parent|top)|[a-z][a-z0-9_-]*)"?$/iD',
+                                    $setting, $matches)) {
+                                $setting = $matches[1];
+                                $itemtarget = $matches[2];
+                            }
                             try {
                                 $itemurl = new moodle_url($setting);
                             } catch (moodle_exception $exception) {
@@ -150,6 +157,9 @@ class custom_menu extends custom_menu_item {
                 $lastdepth--;
             }
             $lastitem = $lastitem->add($itemtext, $itemurl, $itemtitle, $linenumber + 1);
+            if ($itemurl !== null && $itemtarget !== null) {
+                $lastitem->set_target($itemtarget);
+            }
             $lastdepth++;
             if (!$itemvisible) {
                 $hiddenitems[] = $lastitem;

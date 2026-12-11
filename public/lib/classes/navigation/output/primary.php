@@ -159,6 +159,9 @@ class primary implements renderable, templatable {
         // never just repeats the visible label.
         $item['title'] = ($title !== '' && $title !== $text) ? $title : null;
         $item['href'] = $this->resolve_node_href($node);
+        if ($item['href'] !== null && !empty($node['target'])) {
+            $item['attributes'][] = ['name' => 'target', 'value' => $node['target']];
+        }
         $item['active'] = !empty($node['isactive']);
         $item['forceintomoremenu'] = !empty($node['forceintomoremenu']);
         $item['showchildreninsubmenu'] = !empty($node['showchildreninsubmenu']) || !empty($node['haschildren']);

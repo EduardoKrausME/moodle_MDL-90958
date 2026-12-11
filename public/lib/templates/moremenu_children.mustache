@@ -44,7 +44,7 @@
             {{#children}}
                 {{^divider}}
                     {{#is_action_link}}
-                        <a class="dropdown-item" role="menuitem" {{#actionattributes}}{{name}}="{{value}}" {{/actionattributes}} href="{{{url}}}{{{action}}}"
+                        <a class="dropdown-item" role="menuitem" {{#actionattributes}}{{name}}="{{value}}" {{/actionattributes}} href="{{{url}}}{{{action}}}"{{#target}} target="{{.}}"{{/target}}
                             {{#title}}title="{{.}}"{{/title}}
                             data-disableactive="true" tabindex="-1"
                         >
@@ -55,7 +55,7 @@
                         {{/action_link_actions}}
                     {{/is_action_link}}
                     {{^is_action_link}}
-                        <a class="dropdown-item" role="menuitem" href="{{{url}}}{{{action}}}" {{#isactive}}aria-current="true"{{/isactive}} data-disableactive="true" tabindex="-1"
+                        <a class="dropdown-item" role="menuitem" href="{{{url}}}{{{action}}}"{{#target}} target="{{.}}"{{/target}} {{#isactive}}aria-current="true"{{/isactive}} data-disableactive="true" tabindex="-1"
                             {{#title}}title="{{.}}"{{/title}}
                         >
                             {{{text}}}
@@ -96,7 +96,7 @@
         {{/istablist}}
         {{^istablist}}
             {{#is_action_link}}
-                <a role="menuitem" class="nav-link {{#classes}}{{.}} {{/classes}}" {{#actionattributes}}{{name}}="{{value}}" {{/actionattributes}} href="{{{url}}}{{{action}}}"
+                <a role="menuitem" class="nav-link {{#classes}}{{.}} {{/classes}}" {{#actionattributes}}{{name}}="{{value}}" {{/actionattributes}} href="{{{url}}}{{{action}}}"{{#target}} target="{{.}}"{{/target}}
                     {{#title}}title="{{.}}"{{/title}}
                     data-disableactive="true" tabindex="-1"
                 >
@@ -108,7 +108,7 @@
             {{/is_action_link}}
             {{^is_action_link}}
                 <a role="menuitem" class="nav-link {{#isactive}}active{{/isactive}} {{#classes}}{{.}} {{/classes}}"
-                    href="{{{url}}}{{{action}}}"
+                    href="{{{url}}}{{{action}}}"{{#target}} target="{{.}}"{{/target}}
                     {{#title}}title="{{.}}"{{/title}}
                     {{#isactive}}aria-current="true"{{/isactive}}
                     data-disableactive="true"

@@ -31,8 +31,8 @@ import Nav, {type NavNode} from '@moodle/lms/core/nav/Nav';
 // Two details of the real component are reproduced deliberately, because Nav works around them:
 // it forwards its ref to the anchor, and it drops any caller-supplied role.
 jest.mock('@moodlehq/design-system', () => ({
-    NavPill: ({label, href, ref}: {label: string; href: string; ref?: Ref<HTMLAnchorElement>}) => (
-        <a ref={ref} className="mds-nav-pill" href={href} role={undefined}>
+    NavPill: ({label, href, ref, target}: {label: string; href: string; ref?: Ref<HTMLAnchorElement>; target?: string}) => (
+        <a ref={ref} className="mds-nav-pill" href={href} target={target} role={undefined}>
             <span className="mds-nav-pill__label">{label}</span>
         </a>
     ),
@@ -218,6 +218,25 @@ describe('@moodle/lms/core/nav/Nav overflow', () => {
 
         expect(visibleLabels(container)).toEqual(ITEMS.map((item) => item.text));
         expect(container.querySelector('.dropdownmoremenu')).toHaveClass('d-none');
+    });
+
+    it('preserves a custom link target as it moves into and out of the More menu', () => {
+        const items = ITEMS.map(item => item.key === 'reports' ? {
+            ...item,
+            attributes: [{name: 'target', value: '_blank'}],
+        } : item);
+        const container = renderItems(items, 10);
+
+        expect(container.querySelector('a[href="/reports"]')).toHaveAttribute('target', '_blank');
+        expect(container.querySelector('a[href="/home"]')).not.toHaveAttribute('target');
+
+        rowCapacity = 4;
+        fireContainerResize();
+        expect(container.querySelector('[data-region="moredropdown"] a[href="/reports"]')).toHaveAttribute('target', '_blank');
+
+        rowCapacity = 10;
+        fireContainerResize();
+        expect(container.querySelector('a[href="/reports"]')).toHaveAttribute('target', '_blank');
     });
 
     it('collapses items into the More menu when the container shrinks', () => {

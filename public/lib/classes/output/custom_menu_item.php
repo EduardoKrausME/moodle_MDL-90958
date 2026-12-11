@@ -59,6 +59,9 @@ class custom_menu_item implements renderable, templatable {
      */
     protected $lastsort = 0;
 
+    /** @var string|null The browsing context for the link. */
+    protected ?string $target = null;
+
     /**
      * Constructs the new custom menu item
      *
@@ -231,6 +234,15 @@ class custom_menu_item implements renderable, templatable {
     }
 
     /**
+     * Set the browsing context for this menu item's link.
+     *
+     * @param string $target The link target.
+     */
+    public function set_target(string $target): void {
+        $this->target = $target;
+    }
+
+    /**
      * Export this data so it can be used as the context for a mustache template.
      *
      * @param renderer_base $output Used to do a final render of any components that need to be rendered for export.
@@ -257,6 +269,9 @@ class custom_menu_item implements renderable, templatable {
             $context->divider = true;
         }
         $context->haschildren = !empty($this->children) && (count($this->children) > 0);
+        if (!$context->haschildren && $context->url !== null && $this->target !== null) {
+            $context->target = $this->target;
+        }
         foreach ($this->children as $child) {
             $child = $child->export_for_template($output);
             array_push($context->children, $child);

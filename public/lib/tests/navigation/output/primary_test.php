@@ -341,6 +341,35 @@ final class primary_test extends \advanced_testcase {
     }
 
     /**
+     * The documented target syntax is exported as a separate attribute for React and fallback navigation.
+     */
+    public function test_export_react_props_preserves_custom_menu_target(): void {
+        global $CFG, $PAGE;
+
+        $CFG->custommenuitems = 'External|https://example.com/path?id=2&mode=all" target="_blank' . "\n"
+            . "Group\n"
+            . '-Nested|https://example.com/nested" target="new"' . "\n"
+            . 'Ordinary|https://example.com/ordinary';
+        $this->setUser(0);
+
+        $primary = new primary($PAGE);
+        $data = $primary->export_for_template($PAGE->get_renderer('core'));
+        $items = array_column(json_decode($data['moremenu']['reactprops'], true)['items'], null, 'text');
+
+        $this->assertSame('https://example.com/path?id=2&mode=all', $items['External']['href']);
+        $this->assertSame([['name' => 'target', 'value' => '_blank']], $items['External']['attributes']);
+        $nested = $items['Group']['children'][0];
+        $this->assertSame('https://example.com/nested', $nested['href']);
+        $this->assertSame([['name' => 'target', 'value' => 'new']], $nested['attributes']);
+        $this->assertSame([], $items['Ordinary']['attributes']);
+
+        $mobile = array_column($data['mobileprimarynav'], null, 'text');
+        $this->assertSame('_blank', $mobile['External']->target);
+        $this->assertSame('new', $mobile['Group']->children[0]->target);
+        $this->assertObjectNotHasProperty('target', $mobile['Ordinary']);
+    }
+
+    /**
      * The whole custom menu pipeline, from admin setting to React prop, keeps a usable url.
      */
     public function test_export_react_props_keeps_custom_menu_urls_navigable(): void {

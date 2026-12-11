@@ -87,13 +87,13 @@
                 <div class="collapse {{#isopen}}show {{/isopen}}list-group-item p-0 border-0" role="menu" id="drop-down-menu-{{sort}}" aria-labelledby="drop-down-{{sort}}">
                     {{#children}}
                         {{^divider}}
-                             <a href="{{{url}}}" class="ps-5 {{^isactive}}bg-light{{/isactive}}{{#isactive}}active{{/isactive}} list-group-item list-group-item-action">{{{text}}}</a>
+                             <a href="{{{url}}}"{{#target}} target="{{.}}"{{/target}} class="ps-5 {{^isactive}}bg-light{{/isactive}}{{#isactive}}active{{/isactive}} list-group-item list-group-item-action">{{{text}}}</a>
                         {{/divider}}
                     {{/children}}
                 </div>
                 {{/haschildren}}
                 {{^haschildren}}
-                <a href="{{{url}}}" class="list-group-item list-group-item-action {{#isactive}}active{{/isactive}} {{#classes}}{{.}} {{/classes}}" {{#isactive}}aria-current="true"{{/isactive}}>
+                <a href="{{{url}}}"{{#target}} target="{{.}}"{{/target}} class="list-group-item list-group-item-action {{#isactive}}active{{/isactive}} {{#classes}}{{.}} {{/classes}}" {{#isactive}}aria-current="true"{{/isactive}}>
                     {{{text}}}
                 </a>
                 {{/haschildren}}

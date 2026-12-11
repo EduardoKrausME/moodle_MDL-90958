@@ -327,6 +327,7 @@ const renderPill = /* @__PURE__ */ __name((item, istablist) => {
       ref: stampMenuItemRole,
       label: item.text,
       href: item.href ?? "#",
+      ...toAttributeRecord(item.attributes?.filter(({ name }) => name === "target")),
       title: item.title ?? void 0,
       selected,
       tabIndex: selected ? 0 : -1,
@@ -534,7 +535,7 @@ function Nav({ items, morelabel, istablist, navbarstyle, measuredclass = MEASURE
             false,
             {
               fileName: "public/lib/js/esm/src/nav/Nav.tsx",
-              lineNumber: 846,
+              lineNumber: 847,
               columnNumber: 21
             },
             this
@@ -547,15 +548,15 @@ function Nav({ items, morelabel, istablist, navbarstyle, measuredclass = MEASURE
             className: `nav-item d-flex align-items-center dropdown dropdownmoremenu${overflow.length === 0 ? " d-none" : ""}`,
             children: /* @__PURE__ */ jsxDEV(PillDropdownToggle, { label: morelabel, selected: overflow.some((node) => isNodeActive(node)), istablist, children: /* @__PURE__ */ jsxDEV("div", { className: "dropdown-menu dropdown-menu-start", "data-region": "moredropdown", children: /* @__PURE__ */ jsxDEV(DropdownItems, { items: overflow, istablist, submenus: true }, void 0, false, {
               fileName: "public/lib/js/esm/src/nav/Nav.tsx",
-              lineNumber: 861,
+              lineNumber: 862,
               columnNumber: 25
             }, this) }, void 0, false, {
               fileName: "public/lib/js/esm/src/nav/Nav.tsx",
-              lineNumber: 860,
+              lineNumber: 861,
               columnNumber: 21
             }, this) }, void 0, false, {
               fileName: "public/lib/js/esm/src/nav/Nav.tsx",
-              lineNumber: 859,
+              lineNumber: 860,
               columnNumber: 17
             }, this)
           },
@@ -563,7 +564,7 @@ function Nav({ items, morelabel, istablist, navbarstyle, measuredclass = MEASURE
           false,
           {
             fileName: "public/lib/js/esm/src/nav/Nav.tsx",
-            lineNumber: 855,
+            lineNumber: 856,
             columnNumber: 13
           },
           this
@@ -574,7 +575,7 @@ function Nav({ items, morelabel, istablist, navbarstyle, measuredclass = MEASURE
     true,
     {
       fileName: "public/lib/js/esm/src/nav/Nav.tsx",
-      lineNumber: 838,
+      lineNumber: 839,
       columnNumber: 9
     },
     this
@@ -584,7 +585,7 @@ function Nav({ items, morelabel, istablist, navbarstyle, measuredclass = MEASURE
   }
   return /* @__PURE__ */ jsxDEV("nav", { ref: landmarkReference, "aria-label": navlabel, children: menu }, void 0, false, {
     fileName: "public/lib/js/esm/src/nav/Nav.tsx",
-    lineNumber: 881,
+    lineNumber: 882,
     columnNumber: 9
   }, this);
 }

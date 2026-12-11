@@ -520,6 +520,7 @@ const renderPill = (item: NavNode, istablist: boolean) => {
             ref={stampMenuItemRole}
             label={item.text}
             href={item.href ?? '#'}
+            {...toAttributeRecord(item.attributes?.filter(({name}) => name === 'target'))}
             title={item.title ?? undefined}
             selected={selected}
             // Roving tabindex, matching legacy moremenu_children.mustache's
